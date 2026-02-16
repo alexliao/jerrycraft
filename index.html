@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>幽林狩猎：第一人称 3D 探索</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #02040a; font-family: Inter, system-ui, sans-serif; }
+    #hud { position: fixed; inset: 0; pointer-events: none; color: #e8f4ff; }
+    #crosshair { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin-left: -10px; margin-top: -10px; }
+    #crosshair::before, #crosshair::after { content: ""; position: absolute; background: rgba(255,255,255,.85); }
+    #crosshair::before { left: 9px; top: 0; width: 2px; height: 20px; }
+    #crosshair::after { top: 9px; left: 0; width: 20px; height: 2px; }
+    #panel { position: absolute; left: 18px; top: 18px; padding: 10px 14px; border-radius: 10px; background: rgba(5,12,18,.55); border: 1px solid rgba(166,231,255,.25); backdrop-filter: blur(4px); }
+    #panel p { margin: 4px 0; font-size: 14px; }
+    #message { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); padding: 12px 16px; border-radius: 12px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.2); font-size: 16px; }
+    #start { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at center, rgba(8,19,26,.8), rgba(2,4,8,.96)); color: #f1fbff; }
+    #startBox { max-width: 560px; padding: 24px; border-radius: 14px; background: rgba(10,20,30,.6); border: 1px solid rgba(153,232,255,.3); text-align: center; }
+    button { pointer-events: auto; margin-top: 16px; padding: 10px 16px; border-radius: 10px; border: none; background: #63d8ff; color: #012; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="start">
+    <div id="startBox">
+      <h1>幽林狩猎</h1>
+      <p>第一人称 3D 探索：在森林里行走、跳跃、狩猎猛兽与鬼怪。</p>
+      <p>WASD 移动，Space 跳跃，鼠标观察，左键攻击，1/2/3 切换武器，Shift 冲刺。</p>
+      <button id="startBtn">进入森林</button>
+    </div>
+  </div>
+  <div id="hud">
+    <div id="panel">
+      <p id="hp">生命: 100</p>
+      <p id="weapon">武器: 猎枪</p>
+      <p id="score">击败: 0</p>
+    </div>
+    <div id="message">点击“进入森林”后再点画面锁定鼠标开始游戏。</div>
+    <div id="crosshair"></div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
